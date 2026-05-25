@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>City Auto Tech — Tous nos Produits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="preloader.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="preloader.js" defer></script>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --ink-2:#141414;
+    --ink-3:#1c1c1c;
+    --line:#262626;
+    --line-2:#333;
+    --paper:#f4f1ea;
+    --paper-2:#e9e5dc;
+    --mute:#8a8a8a;
+    --mute-2:#b8b8b8;
+    --yellow:#ffd60a;
+    --yellow-2:#ffc300;
+    --yellow-soft:#fff3a8;
+    --red:#ff3b30;
+    --shadow-1: 0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{
+    font-family:'Inter',Helvetica,Arial,sans-serif;
+    background:var(--ink);
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
+  .display{font-family:'Archivo Black',Inter,sans-serif;letter-spacing:-.02em;line-height:.9}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 36px;
+    transition:background .4s ease, border-color .4s ease, backdrop-filter .4s;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(10,10,10,.78);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:18px}
+  .logo-mark{
+    width:34px;height:34px;border-radius:8px;
+    background:var(--yellow);
+    display:grid;place-items:center;
+    color:#0a0a0a;font-family:'Archivo Black';font-size:18px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.06), inset 0 -3px 0 rgba(0,0,0,.18);
+  }
+  .nav-links{display:flex;gap:34px;align-items:center;font-size:14px;color:var(--mute-2)}
+  .nav-links a{position:relative;padding:6px 0}
+  .nav-links a:hover{color:#fff}
+  .nav-links a.active{color:#fff}
+  .nav-links a.active::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--yellow);
+  }
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .icon-btn{
+    width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+    display:grid;place-items:center;color:#fff;background:transparent;
+    transition:background .2s, border-color .2s;
+    position:relative;
+  }
+  .icon-btn:hover{background:var(--ink-3);border-color:var(--line-2)}
+  .cart-count{
+    position:absolute;top:-4px;right:-4px;
+    width:18px;height:18px;border-radius:50%;
+    background:var(--yellow);color:#0a0a0a;
+    font-size:10px;font-weight:800;
+    display:none;align-items:center;justify-content:center;
+  }
+  .btn-y{
+    background:var(--yellow);color:#0a0a0a;font-weight:700;
+    padding:11px 18px;border-radius:10px;font-size:13px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, box-shadow .2s;
+    box-shadow:0 6px 20px rgba(255,214,10,.18);
+  }
+  .btn-y:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,214,10,.28)}
+  .btn-ghost{
+    color:#fff;border:1px solid var(--line-2);background:transparent;
+    padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:background .2s, border-color .2s;
+  }
+  .btn-ghost:hover{background:#fff;color:#0a0a0a;border-color:#fff}
+  .mobile-menu{display:none}
+
+  @media (max-width:900px){
+    .nav{padding:14px 18px}
+    .nav-links{display:none}
+    .nav-cta .btn-y{display:none}
+    .mobile-menu{display:grid}
+  }
+
+  /* ============ PAGE HERO (small) ============ */
+  .page-hero{
+    position:relative;
+    min-height:30vh;
+    padding:120px 36px 50px;
+    display:flex;align-items:flex-end;
+    overflow:hidden;
+    background:
+      radial-gradient(800px 600px at 70% 30%, rgba(255,214,10,.10), transparent 60%),
+      radial-gradient(1000px 800px at 20% 80%, rgba(255,214,10,.05), transparent 50%),
+      #0a0a0a;
+  }
+  .page-hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask:radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+    -webkit-mask:radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+    pointer-events:none;
+  }
+  .page-hero-inner{
+    position:relative;z-index:2;
+    max-width:1480px;margin:0 auto;width:100%;
+  }
+  .page-hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;
+    font-size:12px;color:var(--mute-2);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .page-hero-eyebrow .pulse{
+    width:7px;height:7px;border-radius:50%;background:var(--yellow);
+    box-shadow:0 0 0 0 rgba(255,214,10,.8);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,214,10,.6)}
+    70%{box-shadow:0 0 0 10px rgba(255,214,10,0)}
+    100%{box-shadow:0 0 0 0 rgba(255,214,10,0)}
+  }
+  .page-hero-title{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(36px,6vw,80px);
+    line-height:.92;letter-spacing:-.025em;
+    margin:18px 0 14px;
+    text-transform:uppercase;
+  }
+  .page-hero-title .y{color:var(--yellow)}
+  .breadcrumb{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--mute-2);display:flex;align-items:center;gap:8px;
+    margin-top:10px;
+  }
+  .breadcrumb a:hover{color:var(--yellow)}
+  .breadcrumb .sep{color:var(--mute);font-size:10px}
+
+  @media (max-width:900px){
+    .page-hero{padding:100px 18px 40px;min-height:24vh}
+  }
+
+  /* ============ PRODUCTS SECTION ============ */
+  .products{
+    position:relative;
+    background:var(--paper);
+    color:#0a0a0a;
+    padding:60px 36px 100px;
+    border-radius:40px 40px 0 0;
+    margin-top:-30px;
+    z-index:5;
+  }
+  .products::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:40px;
+    background:var(--paper);
+    border-radius:40px 40px 0 0;
+  }
+
+  .toolbar{
+    max-width:1480px;margin:0 auto 40px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .toolbar-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap;flex:1}
+  .toolbar-right{display:flex;align-items:center;gap:12px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
+    border:1px solid rgba(0,0,0,.14);background:transparent;color:#0a0a0a;
+    transition:all .15s;
+  }
+  .chip:hover{border-color:#0a0a0a}
+  .chip.active{background:#0a0a0a;color:var(--yellow);border-color:#0a0a0a}
+  .search{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 16px;border:1px solid rgba(0,0,0,.14);border-radius:999px;
+    background:rgba(255,255,255,.6);min-width:280px;
+    transition:border-color .2s, background .2s;
+  }
+  .search:focus-within{border-color:#0a0a0a;background:#fff}
+  .search input{
+    border:none;outline:none;background:transparent;
+    font-family:inherit;font-size:14px;color:#0a0a0a;flex:1;
+  }
+  .search input::placeholder{color:#888}
+  .search kbd{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    background:rgba(0,0,0,.06);padding:2px 6px;border-radius:4px;color:#555;
+  }
+  .sort-select{
+    padding:10px 16px;border:1px solid rgba(0,0,0,.14);border-radius:999px;
+    background:rgba(255,255,255,.6);font-family:inherit;font-size:13px;
+    color:#0a0a0a;font-weight:600;outline:none;cursor:pointer;
+    transition:border-color .2s;
+  }
+  .sort-select:focus{border-color:#0a0a0a}
+  .view-toggle{
+    display:flex;gap:4px;
+  }
+  .view-btn{
+    width:36px;height:36px;border-radius:10px;
+    border:1px solid rgba(0,0,0,.14);background:transparent;
+    display:grid;place-items:center;color:#666;
+    transition:all .15s;
+  }
+  .view-btn:hover{border-color:#0a0a0a;color:#0a0a0a}
+  .view-btn.active{background:#0a0a0a;color:var(--yellow);border-color:#0a0a0a}
+
+  @media (max-width:900px){
+    .products{padding:40px 18px 80px}
+    .search{min-width:200px}
+  }
+
+  .grid{
+    max-width:1480px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  @media (max-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:820px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+  @media (max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+  .card{
+    position:relative;background:#fff;border-radius:20px;
+    padding:18px;display:flex;flex-direction:column;gap:14px;
+    border:1px solid rgba(0,0,0,.06);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
+    overflow:hidden;cursor:pointer;
+    opacity:0;
+    transform:translateY(40px);
+  }
+  .card.in-view{opacity:1;transform:translateY(0)}
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 24px 50px rgba(0,0,0,.12);
+    border-color:rgba(0,0,0,.12);
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:20px;
+    background:linear-gradient(135deg, var(--yellow) 0%, transparent 35%);
+    opacity:0;transition:opacity .3s;pointer-events:none;mix-blend-mode:multiply;
+  }
+  .card:hover::after{opacity:.18}
+
+  .card-media{
+    position:relative;border-radius:14px;
+    aspect-ratio:1;
+    background:linear-gradient(180deg,#f4f1ea 0%,#e8e3d8 100%);
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .card-media::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:50%;
+    background:radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.15), transparent 70%);
+  }
+  .card-media img{
+    position:relative;z-index:2;width:78%;height:auto;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    filter:drop-shadow(0 10px 22px rgba(0,0,0,.3));
+  }
+  .card:hover .card-media img{transform:scale(1.06) rotate(-1deg)}
+  .badge{
+    position:absolute;top:12px;left:12px;
+    background:#0a0a0a;color:var(--yellow);
+    padding:4px 10px;border-radius:6px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;
+    z-index:3;
+  }
+  .badge.new{background:var(--yellow);color:#0a0a0a}
+  .fav{
+    position:absolute;top:12px;right:12px;z-index:3;
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+    display:grid;place-items:center;border:1px solid rgba(0,0,0,.05);
+    transition:transform .15s, background .2s;
+  }
+  .fav:hover{background:#fff;transform:scale(1.06)}
+  .fav.on svg{fill:var(--red);stroke:var(--red)}
+  .card-meta{
+    display:flex;justify-content:space-between;align-items:center;font-size:11px;
+    color:#666;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;
+  }
+  .card-title{
+    font-family:'Archivo Black',sans-serif;font-size:17px;color:#0a0a0a;
+    line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;
+  }
+  .card-spec{font-size:13px;color:#5a5a5a;line-height:1.45;margin-top:-4px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+  .price{display:flex;align-items:baseline;gap:6px}
+  .price .amt{font-family:'Archivo Black';font-size:22px;color:#0a0a0a}
+  .price .old{font-size:13px;color:#999;text-decoration:line-through}
+  .add{
+    width:36px;height:36px;border-radius:10px;background:#0a0a0a;color:var(--yellow);
+    display:grid;place-items:center;transition:transform .15s, background .2s;
+  }
+  .add:hover{transform:scale(1.07);background:var(--yellow);color:#0a0a0a}
+  .stars{display:inline-flex;gap:2px;color:var(--yellow-2)}
+  .stars svg{width:12px;height:12px}
+
+  /* ============ FEATURES BANNER ============ */
+  .features-banner{
+    background:var(--ink);color:#fff;
+    padding:80px 36px;position:relative;overflow:hidden;
+  }
+  .features-banner::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 80% 20%, rgba(255,214,10,.06), transparent 60%),
+      radial-gradient(800px 600px at 10% 90%, rgba(255,214,10,.04), transparent 60%);
+  }
+  .features-grid{
+    max-width:1480px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+    position:relative;
+  }
+  @media (max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:500px){.features-grid{grid-template-columns:1fr}}
+  .feature-item{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:14px;padding:30px 20px;
+    border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    transition:border-color .3s, transform .3s;
+  }
+  .feature-item:hover{border-color:var(--yellow);transform:translateY(-4px)}
+  .feature-icon{
+    width:56px;height:56px;border-radius:14px;
+    background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.25);
+    display:grid;place-items:center;color:var(--yellow);
+  }
+  .feature-title{
+    font-family:'Archivo Black';font-size:16px;text-transform:uppercase;
+    letter-spacing:-.01em;line-height:1.1;
+  }
+  .feature-desc{color:var(--mute-2);font-size:13px;line-height:1.5}
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:#050505;color:#fff;padding:70px 36px 30px;
+    border-top:1px solid var(--line);
+  }
+  .foot-grid{
+    max-width:1480px;margin:0 auto;
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:40px;
+  }
+  @media (max-width:1024px){.foot-grid{grid-template-columns:1fr 1fr;gap:30px}}
+  .foot-col h4{
+    font-family:'Archivo Black';font-size:13px;text-transform:uppercase;
+    letter-spacing:.04em;margin:0 0 18px;
+  }
+  .foot-col a{display:block;color:var(--mute-2);font-size:14px;padding:6px 0;transition:color .15s}
+  .foot-col a:hover{color:var(--yellow)}
+  .foot-brand p{color:var(--mute-2);font-size:14px;line-height:1.55;margin:10px 0 18px;max-width:280px}
+  .social{display:flex;gap:8px}
+  .social a{
+    width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+    display:grid;place-items:center;color:#fff;padding:0;
+  }
+  .social a:hover{background:var(--yellow);color:#0a0a0a;border-color:var(--yellow)}
+  .newsletter{display:flex;gap:8px;margin-top:8px}
+  .newsletter input{
+    flex:1;background:#0a0a0a;border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;color:#fff;font-family:inherit;font-size:13px;outline:none;
+  }
+  .newsletter input:focus{border-color:var(--yellow)}
+  .newsletter button{
+    background:var(--yellow);color:#0a0a0a;font-weight:700;font-size:13px;
+    padding:0 14px;border-radius:10px;
+  }
+  .foot-bottom{
+    max-width:1480px;margin:40px auto 0;padding-top:24px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:12px;color:var(--mute);
+  }
+  .foot-bottom .legal{display:flex;gap:20px}
+  .foot-bottom .legal a:hover{color:#fff}
+
+  /* ============ CUSTOM SCROLLBAR ============ */
+  html{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar{display:none}
+
+  .scrollbar-track{
+    position:fixed;top:0;right:0;
+    width:8px;height:100vh;
+    z-index:200;
+    background:rgba(255,255,255,.04);
+  }
+  .scrollbar-track:hover{
+    width:12px;
+    background:rgba(255,255,255,.06);
+  }
+  .scrollbar-track,.scrollbar-thumb{
+    transition:width .2s ease, background .2s ease;
+  }
+  .scrollbar-thumb{
+    position:absolute;top:0;left:0;
+    width:100%;
+    min-height:40px;
+    background:var(--yellow);
+    border-radius:99px;
+    opacity:.6;
+    transition:opacity .2s ease, width .2s ease, background .2s ease;
+  }
+  .scrollbar-track:hover .scrollbar-thumb{
+    opacity:1;
+  }
+  .scrollbar-thumb::before{
+    content:"";
+    position:absolute;inset:-4px -6px;
+  }
+  .scrollbar-label{
+    position:fixed;right:20px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:4px 10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--yellow);
+    pointer-events:none;
+    opacity:0;
+    transform:translateX(10px);
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:201;
+    white-space:nowrap;
+  }
+  .scrollbar-label.visible{
+    opacity:1;
+    transform:translateX(0);
+  }
+
+  /* No results */
+  .no-results{
+    grid-column:1/-1;text-align:center;padding:80px 20px;
+    color:#888;font-size:16px;
+  }
+
+  .visually-hidden{position:absolute;left:-9999px}
+</style>
+</head>
+<body class="is-loading">
+
+<!-- Preloader -->
+<div class="site-preloader" id="sitePreloader" role="status" aria-live="polite" aria-label="Chargement du site">
+  <div class="preloader-panel">
+    <div class="preloader-mark">C</div>
+    <div class="preloader-copy">
+      <div class="preloader-brand">CITY<span>.</span>AUTOTECH</div>
+      <div class="preloader-label">Preparation atelier</div>
+    </div>
+    <div class="preloader-bar" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<!-- Custom scrollbar -->
+<div class="scrollbar-track" id="scrollbarTrack">
+  <div class="scrollbar-thumb" id="scrollbarThumb"></div>
+</div>
+<div class="scrollbar-label" id="scrollbarLabel"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">C</div>
+    <span>CITY<span style="color:var(--yellow)">.</span>AUTOTECH</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html" class="active">Produits</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#about">À propos</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="nav-cta">
+    <a class="icon-btn" href="panier.html" aria-label="Panier" style="position:relative">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h9.7a2 2 0 0 0 2-1.6L23 6H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a class="btn-y" href="index.html#contact">Réserver <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="icon-btn mobile-menu" aria-label="Menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-eyebrow"><span class="pulse"></span>NOTRE CATALOGUE</div>
+    <h1 class="page-hero-title">Tous nos <span class="y">Produits</span></h1>
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span class="sep">›</span>
+      <span>Produits</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products" id="products">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">Tous <span class="mono" style="opacity:.6">(08)</span></button>
+        <button class="chip" data-cat="oil">Huiles Moteur</button>
+        <button class="chip" data-cat="filter">Filtres</button>
+        <button class="chip" data-cat="coolant">Liquide Refroidissement</button>
+        <button class="chip" data-cat="brake">Liquide Frein</button>
+        <button class="chip" data-cat="addon">Additifs</button>
+      </div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="searchInput" placeholder="Rechercher produits, viscosité, marque..." />
+        <kbd>⌘K</kbd>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <select class="sort-select" id="sortSelect">
+        <option value="" disabled selected>Trier par</option>
+        <option value="popular">Populaire</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="new">Nouveau</option>
+      </select>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="grid" aria-label="Vue grille">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="view-btn" data-view="list" aria-label="Vue liste">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ FEATURES BANNER ============ -->
+<section class="features-banner">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="22" height="15" rx="2"/><path d="M1 10h22"/><path d="M7 15h4"/></svg>
+      </div>
+      <div class="feature-title">Livraison Gratuite</div>
+      <div class="feature-desc">Livraison offerte pour toute commande supérieure à $75.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="feature-title">Garantie 12 Mois</div>
+      <div class="feature-desc">Tous nos produits sont couverts par une garantie complète de 12 mois.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.5 2.5.6a2 2 0 0 1 1.7 2Z"/></svg>
+      </div>
+      <div class="feature-title">Support 24/7</div>
+      <div class="feature-desc">Notre équipe est disponible 24h/24 et 7j/7 pour répondre à vos questions.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 14l-4 4"/><path d="M4 18h4v-4"/><path d="M15 10l4-4"/><path d="M20 6h-4v4"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9 9 9 0 0 1-9 9 9 9 0 0 1-9-9"/></svg>
+      </div>
+      <div class="feature-title">Retours Faciles</div>
+      <div class="feature-desc">Retour gratuit sous 30 jours si le produit ne vous convient pas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col foot-brand">
+      <a href="index.html" class="logo"><div class="logo-mark">C</div><span>CITY<span style="color:var(--yellow)">.</span>AUTOTECH</span></a>
+      <p>Produits d'entretien automobile premium et maintenance certifiée pour les conducteurs exigeants.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7c0-1.1.5-2 2-2h2V1.2C16.6 1.1 15.4 1 14.2 1 11.5 1 10 2.5 10 5.6V10H7v4h3v8h3Z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7s-.2-1.5-.9-2.2c-.8-.9-1.7-.9-2.1-.9C16.9 3.6 12 3.6 12 3.6s-4.9 0-8 .3c-.4 0-1.3 0-2.1.9C1.2 5.5 1 7 1 7S.8 8.8.8 10.6v1.7c0 1.8.2 3.6.2 3.6s.2 1.5.9 2.2c.8.9 1.9.8 2.4.9 1.7.2 7.7.2 7.7.2s4.9 0 8-.3c.4 0 1.3 0 2.1-.9.7-.7.9-2.2.9-2.2s.2-1.8.2-3.6v-1.7C23.2 8.8 23 7 23 7ZM10 14.5V8l5 3.2-5 3.3Z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 3H3.6C3.3 3 3 3.3 3 3.6v16.8c0 .3.3.6.6.6h16.8c.3 0 .6-.3.6-.6V3.6c0-.3-.3-.6-.6-.6ZM8.3 18.3H5.6V9.7h2.7v8.6Zm-1.4-9.8a1.6 1.6 0 1 1 0-3.1 1.6 1.6 0 0 1 0 3.1Zm11.5 9.8h-2.7V14c0-1.1-.4-1.8-1.4-1.8-.7 0-1.2.5-1.4 1-.1.2-.1.4-.1.7v4.5h-2.7V9.7h2.7v1.2c.4-.6 1-1.4 2.5-1.4 1.8 0 3.1 1.2 3.1 3.7v5.1Z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Boutique</h4>
+      <a href="products.html">Huiles Moteur</a>
+      <a href="products.html">Filtres à Huile</a>
+      <a href="products.html">Filtres Air & Carburant</a>
+      <a href="products.html">Liquide Refroidissement</a>
+      <a href="products.html">Liquide de Frein</a>
+      <a href="products.html">Additifs</a>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <a href="index.html#services">Vidange Express</a>
+      <a href="index.html#services">Remplacement Filtres</a>
+      <a href="index.html#services">Service Freins</a>
+      <a href="index.html#services">Inspection Complète</a>
+      <a href="index.html#services">Commandes en Gros</a>
+    </div>
+    <div class="foot-col">
+      <h4>Entreprise</h4>
+      <a href="index.html#about">Notre Histoire</a>
+      <a href="index.html#about">Atelier</a>
+      <a href="index.html#contact">Carrières</a>
+      <a href="index.html#contact">Presse</a>
+      <a href="index.html#contact">Devenir Partenaire</a>
+    </div>
+    <div class="foot-col">
+      <h4>Restez informé</h4>
+      <p style="color:var(--mute-2);font-size:13px;line-height:1.5;margin:0 0 10px">Inscrivez-vous pour recevoir nos rappels d'entretien et offres exclusives.</p>
+      <form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓';">
+        <input type="email" placeholder="vous@email.com" required />
+        <button type="submit">OK</button>
+      </form>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>&copy; 2026 City Auto Tech · Tous droits réservés.</div>
+    <div class="legal">
+      <a href="#">Confidentialité</a>
+      <a href="#">Conditions</a>
+      <a href="#">Plan du site</a>
+      <a href="#">Politique de remboursement</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CART HELPERS
+   ============================================================ */
+function getCart(){ return JSON.parse(localStorage.getItem('cart') || '[]'); }
+function saveCart(cart){ localStorage.setItem('cart', JSON.stringify(cart)); }
+function addToCart(id, qty=1){
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if(item) item.qty += qty;
+  else cart.push({id, qty});
+  saveCart(cart);
+  updateCartBadge();
+}
+function updateCartBadge(){
+  const cart = getCart();
+  const total = cart.reduce((s,i) => s + i.qty, 0);
+  document.querySelectorAll('.cart-count').forEach(el => {
+    el.textContent = total;
+    el.style.display = total > 0 ? 'flex' : 'none';
+  });
+}
+
+/* ============================================================
+   PRODUCT DATA
+   ============================================================ */
+const PRODUCTS = [
+  { id:1, img:'images/product_1.png', title:'ProGuard 5W-40',       cat:'oil',  spec:'100% synthétique · 5L',  tag:'BEST SELLER', price:'$48', old:'$56', sku:'PG-540-5L',  priceNum:48 },
+  { id:2, img:'images/product_2.png', title:'Titanium Edge 5W-30',  cat:'oil',  spec:'Faible friction · 5L',   tag:'NOUVEAU',     price:'$52', old:null,  sku:'TE-530-5L',  priceNum:52 },
+  { id:3, img:'images/product_3.png', title:'SuperTech 5W-30',      cat:'oil',  spec:'Haut kilométrage · 5L',  tag:'POPULAIRE',   price:'$44', old:'$49', sku:'ST-530-5L',  priceNum:44 },
+  { id:4, img:'images/product_4.png', title:'Xtreme Force 5W-40',   cat:'oil',  spec:'Turbo & GDI · 5L',       tag:'PRO',         price:'$58', old:null,  sku:'XF-540-5L',  priceNum:58 },
+  { id:5, img:'images/product_5.png', title:'Max Power 5W-30',      cat:'oil',  spec:'Usage quotidien · 5L',   tag:'BON PRIX',    price:'$39', old:'$45', sku:'MP-530-5L',  priceNum:39 },
+  { id:6, img:'images/product_6.png', title:'Mega Shield 0W-20',    cat:'oil',  spec:'Optimisé hybride · 5L',  tag:'NOUVEAU',     price:'$62', old:null,  sku:'MS-020-5L',  priceNum:62 },
+  { id:7, img:'images/product_7.png', title:'Ultra Boost 5W-30',    cat:'oil',  spec:'Haute performance · 5L', tag:'CIRCUIT',     price:'$68', old:'$74', sku:'UB-530-5L',  priceNum:68 },
+  { id:8, img:'images/product_8.png', title:'Pro Perform 5W-30',    cat:'oil',  spec:'Diesel · 5L',            tag:'DIESEL',      price:'$54', old:null,  sku:'PP-530-5L',  priceNum:54 },
+];
+
+/* ============================================================
+   RENDER CARDS
+   ============================================================ */
+const grid = document.getElementById('grid');
+
+function renderCards(list){
+  grid.innerHTML = '';
+  if(list.length === 0){
+    grid.innerHTML = '<div class="no-results">Aucun produit trouvé.</div>';
+    return;
+  }
+  list.forEach((p, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.cat = p.cat;
+    card.dataset.id = p.id;
+    card.style.setProperty('--i', i);
+    const isNew = p.tag === 'NOUVEAU';
+    card.innerHTML = `
+      <div class="card-media">
+        <span class="badge ${isNew?'new':''}">${p.tag}</span>
+        <button class="fav" aria-label="Favori" onclick="event.stopPropagation();this.classList.toggle('on')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        </button>
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
+      </div>
+      <div class="card-meta">
+        <span>${p.sku}</span>
+        <span class="stars">
+          ★★★★★ <span style="color:#999;margin-left:4px">4.${8 - (i%2)}</span>
+        </span>
+      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-spec">${p.spec}</div>
+      <div class="card-foot">
+        <div class="price">
+          <span class="amt">${p.price}</span>
+          ${p.old?`<span class="old">${p.old}</span>`:''}
+        </div>
+        <button class="add" aria-label="Ajouter au panier" onclick="event.stopPropagation();addToCart(${p.id})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      window.location.href = 'product.html?id=' + p.id;
+    });
+    grid.appendChild(card);
+  });
+  observeCards();
+}
+
+/* ============================================================
+   FILTER + SEARCH + SORT
+   ============================================================ */
+let activeCat = 'all';
+let query = '';
+let sortBy = '';
+
+function applyFilters(){
+  let list = PRODUCTS.filter(p => {
+    const catOk = activeCat === 'all' || p.cat === activeCat;
+    const q = query.trim().toLowerCase();
+    const qOk = !q || (p.title + ' ' + p.spec + ' ' + p.sku + ' ' + p.tag).toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  // Sort
+  if(sortBy === 'price-asc'){
+    list = [...list].sort((a,b) => a.priceNum - b.priceNum);
+  } else if(sortBy === 'price-desc'){
+    list = [...list].sort((a,b) => b.priceNum - a.priceNum);
+  } else if(sortBy === 'new'){
+    list = [...list].sort((a,b) => {
+      const aNew = a.tag === 'NOUVEAU' ? 0 : 1;
+      const bNew = b.tag === 'NOUVEAU' ? 0 : 1;
+      return aNew - bNew;
+    });
+  }
+  // 'popular' keeps default order
+
+  renderCards(list);
+}
+
+document.getElementById('chips').addEventListener('click', e => {
+  const btn = e.target.closest('.chip');
+  if(!btn) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  applyFilters();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  query = e.target.value;
+  applyFilters();
+});
+
+document.getElementById('sortSelect').addEventListener('change', e => {
+  sortBy = e.target.value;
+  applyFilters();
+});
+
+/* View toggle (visual only) */
+document.querySelectorAll('.view-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+/* ============================================================
+   CARD REVEAL (Intersection Observer stagger)
+   ============================================================ */
+let cardObserver;
+function observeCards(){
+  if(cardObserver) cardObserver.disconnect();
+  cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if(entry.isIntersecting){
+        const card = entry.target;
+        const idx = parseInt(card.style.getPropertyValue('--i')) || 0;
+        setTimeout(() => card.classList.add('in-view'), idx * 80);
+        cardObserver.unobserve(card);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.card').forEach(c => cardObserver.observe(c));
+}
+
+/* Initial render */
+renderCards(PRODUCTS);
+updateCartBadge();
+
+/* ============================================================
+   NAV scroll state
+   ============================================================ */
+const nav = document.getElementById('nav');
+function onScroll(){
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+/* ============================================================
+   GSAP ScrollTrigger — Section reveals
+   ============================================================ */
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from('.page-hero-eyebrow', {
+  y:30, opacity:0, duration:.7, ease:'power3.out',
+  scrollTrigger:{ trigger:'.page-hero', start:'top 80%' }
+});
+gsap.from('.page-hero-title', {
+  y:40, opacity:0, duration:.8, delay:.1, ease:'power3.out',
+  scrollTrigger:{ trigger:'.page-hero', start:'top 80%' }
+});
+gsap.from('.breadcrumb', {
+  y:20, opacity:0, duration:.6, delay:.2, ease:'power3.out',
+  scrollTrigger:{ trigger:'.page-hero', start:'top 80%' }
+});
+
+gsap.utils.toArray('.feature-item').forEach((el, i) => {
+  gsap.from(el, {
+    y:60, opacity:0, duration:.7, delay:i*0.1, ease:'power3.out',
+    scrollTrigger:{ trigger:el, start:'top 90%' }
+  });
+});
+
+/* CMD+K to focus search */
+window.addEventListener('keydown', (e) => {
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+    window.scrollTo({ top: document.getElementById('products').offsetTop - 80, behavior:'smooth' });
+  }
+});
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+const scrollbarTrack = document.getElementById('scrollbarTrack');
+const scrollbarThumb = document.getElementById('scrollbarThumb');
+const scrollbarLabel = document.getElementById('scrollbarLabel');
+
+let hideTimer = null;
+let isDragging = false;
+
+function updateScrollbar(){
+  const scrollH = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollY = window.scrollY;
+  const progress = scrollH > 0 ? scrollY / scrollH : 0;
+
+  const ratio = window.innerHeight / document.documentElement.scrollHeight;
+  const thumbH = Math.max(40, ratio * window.innerHeight);
+  const maxTop = window.innerHeight - thumbH;
+
+  scrollbarThumb.style.height = thumbH + 'px';
+  scrollbarThumb.style.top = (progress * maxTop) + 'px';
+
+  const pct = Math.round(progress * 100);
+  scrollbarLabel.textContent = 'Produits  ' + pct + '%';
+  scrollbarLabel.style.top = (progress * maxTop + thumbH/2 - 12) + 'px';
+}
+
+function showScrollbar(){
+  scrollbarLabel.classList.add('visible');
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    if(!isDragging) scrollbarLabel.classList.remove('visible');
+  }, 1200);
+}
+
+window.addEventListener('scroll', () => {
+  updateScrollbar();
+  showScrollbar();
+}, { passive: true });
+
+scrollbarTrack.addEventListener('mouseenter', () => {
+  scrollbarLabel.classList.add('visible');
+});
+scrollbarTrack.addEventListener('mouseleave', () => {
+  if(!isDragging) scrollbarLabel.classList.remove('visible');
+});
+
+scrollbarTrack.addEventListener('click', (e) => {
+  if(e.target === scrollbarThumb) return;
+  const ratio = e.clientY / window.innerHeight;
+  const scrollH = document.documentElement.scrollHeight - window.innerHeight;
+  window.scrollTo({ top: ratio * scrollH, behavior: 'smooth' });
+});
+
+scrollbarThumb.addEventListener('mousedown', (e) => {
+  e.preventDefault();
+  isDragging = true;
+  scrollbarLabel.classList.add('visible');
+  const startY = e.clientY;
+  const startScroll = window.scrollY;
+  const scrollH = document.documentElement.scrollHeight - window.innerHeight;
+
+  function onMove(e){
+    const dy = e.clientY - startY;
+    const scrollRatio = dy / window.innerHeight;
+    window.scrollTo(0, startScroll + scrollRatio * scrollH);
+  }
+  function onUp(){
+    isDragging = false;
+    scrollbarLabel.classList.remove('visible');
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('mouseup', onUp);
+  }
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onUp);
+});
+
+updateScrollbar();
+</script>
+</body>
+</html>
